@@ -152,6 +152,30 @@ uv run obsidian-memory backfill --scope web-app --apply  # Apply missing table r
 
 ---
 
+## Benchmarks
+
+### Live Cursor CLI A/B Test (Grok 4.6 High · Standard Mode · 256k Context)
+
+Tested live on a real **86.7 KB (1,123-line)** combined approval-workflow knowledge base with a broad 5-part architecture prompt (exact resolver class, 5 module IDs, compact vs. 5-level template differences, role skip matrix, and fallback chain):
+
+![Live Cursor CLI A/B Benchmark](docs/benchmark-live-ab.svg)
+
+| Metric | Old Approach (Full File Path) | New Approach (`obsidian-memory` MCP) | Delta |
+|---|---|---|---|
+| **Ground-truth fact recall** | **14 / 14 (100%)** | **14 / 14 (100%)** | Tie (100% parity) |
+| **Obsidian payload loaded** | 86,706 chars (~22,817 tok · 8.9% of 256k) | 38,781 chars (~10,206 tok · 4.0% of 256k) | **−55.3% (2.24× less)** |
+| **Total tool payload injected** | 102,612 chars (~27,003 tok · 10.5% of 256k) | 42,070 chars (~11,071 tok · 4.3% of 256k) | **−59.0% (2.44× less)** |
+| **Reasoning + final answer** | ~1,995 tok | ~1,865 tok | **−6.5%** |
+| **Tool calls (errors)** | 3 calls (`0` errors) | 12 calls (`0` errors) | +9 calls |
+| **Wall-clock latency** | **50.4 s** (2 LLM turns) | **80.0 s** (4 LLM turns) | +29.6 s\* |
+
+**Honest takeaway:**
+- On a broad multi-part question where you already know the single file path, direct full-file loading finishes faster on turn 1, while `obsidian-memory` cuts injected context by **55–59%** with identical **14/14** accuracy — keeping far more of a 256k context window free across the rest of the coding session (where turn-1 tokens get re-sent on every subsequent turn).
+- On targeted lookups, session boots, and cross-note queries against larger vaults (**227 notes / ~180 KB living KBs**), offline retrieval benchmarks measured **74–97% context reduction (3.8×–38.4× smaller)** at **13.5 ms** average warm query latency.
+- *\*The live run above was measured on v0.1.0 before v0.2.0 added batched `headings: list[str]` to `get_note_section`, which reduces multi-section lookups into fewer round-trips.*
+
+---
+
 ## Benchmarking Your Own Vault
 
 Two benchmark scripts are included under `scripts/`:

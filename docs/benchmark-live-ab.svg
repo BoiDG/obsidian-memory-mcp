@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 430" width="820" height="430" role="img" aria-label="Live Cursor CLI A/B Benchmark: Full-File Loading vs obsidian-memory MCP">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .card { fill: #161b22; stroke: #30363d; stroke-width: 1; }
+      .track { fill: #21262d; }
+      .old { fill: #f85149; opacity: 0.88; }
+      .mcp { fill: #3fb950; }
+      .warnbar { fill: #d29922; }
+      .title { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #e6edf3; }
+      .subtitle { font: 500 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b949e; }
+      .kpi-lbl { font: 600 10px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #8b949e; letter-spacing: 0.6px; }
+      .kpi-val { font: 700 20px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e6edf3; }
+      .kpi-good { fill: #3fb950; }
+      .kpi-warn { fill: #d29922; }
+      .kpi-sub { font: 400 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #8b949e; }
+      .sec-title { font: 600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #e6edf3; }
+      .m-name { font: 500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #e6edf3; }
+      .m-delta-good { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #3fb950; }
+      .m-delta-warn { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #d29922; }
+      .m-delta-tie { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b949e; }
+      .tag { font: 500 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b949e; }
+      .val { font: 500 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e6edf3; }
+      .val-dim { fill: #8b949e; }
+      .foot { font: 400 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #8b949e; }
+    </style>
+  </defs>
+
+  <rect width="820" height="430" rx="12" class="bg"/>
+
+  <!-- Header -->
+  <text x="24" y="34" class="title">Live Cursor CLI A/B Benchmark — Approval Workflow (86.7 KB Combined KB)</text>
+  <rect x="540" y="18" width="256" height="22" rx="11" class="card"/>
+  <text x="668" y="33" text-anchor="middle" class="subtitle">Grok 4.6 High · Standard (256k)</text>
+
+  <!-- KPI Row -->
+  <g transform="translate(24, 52)">
+    <rect x="0" y="0" width="184" height="76" rx="8" class="card"/>
+    <text x="14" y="21" class="kpi-lbl">OBSIDIAN CONTEXT</text>
+    <text x="14" y="47" class="kpi-val kpi-good">-55.3%</text>
+    <text x="14" y="64" class="kpi-sub">22.8k → 10.2k tok (2.24×)</text>
+
+    <rect x="196" y="0" width="184" height="76" rx="8" class="card"/>
+    <text x="210" y="21" class="kpi-lbl">TOTAL TOOL CONTEXT</text>
+    <text x="210" y="47" class="kpi-val kpi-good">-59.0%</text>
+    <text x="210" y="64" class="kpi-sub">27.0k → 11.1k tok (2.44×)</text>
+
+    <rect x="392" y="0" width="184" height="76" rx="8" class="card"/>
+    <text x="406" y="21" class="kpi-lbl">GROUND-TRUTH RECALL</text>
+    <text x="406" y="47" class="kpi-val kpi-good">14 / 14</text>
+    <text x="406" y="64" class="kpi-sub">100% parity (both A &amp; B)</text>
+
+    <rect x="588" y="0" width="184" height="76" rx="8" class="card"/>
+    <text x="602" y="21" class="kpi-lbl">WALL-CLOCK LATENCY</text>
+    <text x="602" y="47" class="kpi-val kpi-warn">+29.6 s</text>
+    <text x="602" y="64" class="kpi-sub">50.4s (A) vs 80.0s (B)*</text>
+  </g>
+
+  <!-- Main Comparison Panel -->
+  <rect x="24" y="144" width="772" height="248" rx="8" class="card"/>
+  <text x="42" y="170" class="sec-title">Measured Resource Trade-Offs (Single 5-Part Architecture Prompt)</text>
+
+  <!-- Legend -->
+  <rect x="576" y="160" width="10" height="10" rx="2" class="old"/>
+  <text x="592" y="169" class="tag">A: Full File</text>
+  <rect x="684" y="160" width="10" height="10" rx="2" class="mcp"/>
+  <text x="700" y="169" class="tag">B: MCP RAG</text>
+
+  <!-- Metric 1: Obsidian Payload -->
+  <g transform="translate(42, 194)">
+    <text x="0" y="0" class="m-name">Obsidian Payload (% of 256k window)</text>
+    <text x="736" y="0" text-anchor="end" class="m-delta-good">-12,611 tok (-55.3%)</text>
+    <text x="32" y="19" text-anchor="end" class="tag">Old</text>
+    <rect x="42" y="10" width="520" height="11" rx="3" class="track"/>
+    <rect x="42" y="10" width="520" height="11" rx="3" class="old"/>
+    <text x="736" y="19" text-anchor="end" class="val">22,817 tok <tspan class="val-dim">(8.9%)</tspan></text>
+
+    <text x="32" y="36" text-anchor="end" class="tag">MCP</text>
+    <rect x="42" y="27" width="520" height="11" rx="3" class="track"/>
+    <rect x="42" y="27" width="233" height="11" rx="3" class="mcp"/>
+    <text x="736" y="36" text-anchor="end" class="val">10,206 tok <tspan class="val-dim">(4.0%)</tspan></text>
+  </g>
+
+  <!-- Metric 2: Total Tool Payload -->
+  <g transform="translate(42, 246)">
+    <text x="0" y="0" class="m-name">Total Tool Payload Injected</text>
+    <text x="736" y="0" text-anchor="end" class="m-delta-good">-15,932 tok (-59.0%)</text>
+    <text x="32" y="19" text-anchor="end" class="tag">Old</text>
+    <rect x="42" y="10" width="520" height="11" rx="3" class="track"/>
+    <rect x="42" y="10" width="520" height="11" rx="3" class="old"/>
+    <text x="736" y="19" text-anchor="end" class="val">27,003 tok <tspan class="val-dim">(10.5%)</tspan></text>
+
+    <text x="32" y="36" text-anchor="end" class="tag">MCP</text>
+    <rect x="42" y="27" width="520" height="11" rx="3" class="track"/>
+    <rect x="42" y="27" width="213" height="11" rx="3" class="mcp"/>
+    <text x="736" y="36" text-anchor="end" class="val">11,071 tok <tspan class="val-dim">(4.3%)</tspan></text>
+  </g>
+
+  <!-- Metric 3: Wall-Clock Duration -->
+  <g transform="translate(42, 298)">
+    <text x="0" y="0" class="m-name">Wall-Clock Duration (Standard Mode)</text>
+    <text x="736" y="0" text-anchor="end" class="m-delta-warn">+58.7% (4 turns vs 2 turns)</text>
+    <text x="32" y="19" text-anchor="end" class="tag">Old</text>
+    <rect x="42" y="10" width="520" height="11" rx="3" class="track"/>
+    <rect x="42" y="10" width="328" height="11" rx="3" class="old"/>
+    <text x="736" y="19" text-anchor="end" class="val">50.4 s <tspan class="val-dim">(3 calls)</tspan></text>
+
+    <text x="32" y="36" text-anchor="end" class="tag">MCP</text>
+    <rect x="42" y="27" width="520" height="11" rx="3" class="track"/>
+    <rect x="42" y="27" width="520" height="11" rx="3" class="warnbar"/>
+    <text x="736" y="36" text-anchor="end" class="val">80.0 s <tspan class="val-dim">(12 calls · 0 err)</tspan></text>
+  </g>
+
+  <!-- Metric 4: Reasoning + Output -->
+  <g transform="translate(42, 350)">
+    <text x="0" y="0" class="m-name">Reasoning + Final Answer Tokens</text>
+    <text x="736" y="0" text-anchor="end" class="m-delta-tie">-6.5% (14/14 recall on both)</text>
+    <text x="32" y="19" text-anchor="end" class="tag">Old</text>
+    <rect x="42" y="10" width="520" height="11" rx="3" class="track"/>
+    <rect x="42" y="10" width="520" height="11" rx="3" class="old"/>
+    <text x="736" y="19" text-anchor="end" class="val">1,995 tok <tspan class="val-dim">(14/14)</tspan></text>
+
+    <text x="32" y="36" text-anchor="end" class="tag">MCP</text>
+    <rect x="42" y="27" width="520" height="11" rx="3" class="track"/>
+    <rect x="42" y="27" width="486" height="11" rx="3" class="mcp"/>
+    <text x="736" y="36" text-anchor="end" class="val">1,865 tok <tspan class="val-dim">(14/14)</tspan></text>
+  </g>
+
+  <!-- Footer -->
+  <text x="24" y="412" class="foot">*Measured on v0.1.0 before v0.2.0 added batched headings=[...] to get_note_section. Tokens est. ~3.8 chars/tok (+ ~650 tok MCP schemas).</text>
+</svg>
