@@ -1,0 +1,5 @@
+interface:
+  display_name: "Resume"
+  short_description: "Boot a fresh session from Obsidian memory MCP"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,53 @@
+# Obsidian Hybrid Memory MCP Configuration
+# Copy to `config.toml` (or run `obsidian-memory init --vault /path/to/vault`).
+#
+# Leave `db_path` empty to use the default OS local-data directory (outside cloud sync):
+#   - Windows : %LOCALAPPDATA%/obsidian-memory-mcp/index.db
+#   - macOS   : ~/Library/Application Support/obsidian-memory-mcp/index.db
+#   - Linux   : ~/.local/share/obsidian-memory-mcp/index.db
+db_path = ""
+
+embedding_model = "BAAI/bge-small-en-v1.5"
+enable_embeddings = true
+
+[chunking]
+max_chunk_chars = 2600
+min_chunk_chars = 80
+
+[retrieval]
+default_limit = 8
+default_max_chars = 6000
+brief_max_chars = 8000
+rrf_k = 60
+bm25_weight = 1.0
+vector_weight = 1.0
+recency_half_life_days = 45.0
+
+# Allowlisted vault folders. Only Markdown files under these roots are ever scanned.
+# By default, each top-level subfolder under a root becomes a `scope` slug (e.g., `acme-api`).
+# Set `scope_prefix` if you index multiple vaults and want namespaced scopes (e.g., `wiki/`).
+[[roots]]
+id = "demo-vault"
+path = "./examples/vault"
+default_project = "demo"
+scope_prefix = ""
+
+# Example second root (e.g. a separate shared wiki folder):
+# [[roots]]
+# id = "team-wiki"
+# path = "/path/to/Obsidian/Wiki"
+# default_project = "wiki"
+# scope_prefix = "wiki/"
+
+[security]
+# Any path containing one of these directory names (case-insensitive) is strictly blocked.
+# `Private`, `.git`, `.obsidian`, and `.trash` are always enforced even if removed here.
+deny_segments = [
+    "Private",
+    ".git",
+    ".obsidian",
+    ".trash",
+    "node_modules",
+    ".venv",
+    "__pycache__",
+]

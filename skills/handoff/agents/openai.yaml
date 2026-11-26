@@ -1,0 +1,5 @@
+interface:
+  display_name: "Handoff"
+  short_description: "Save a frozen handoff, sync central index, and reindex MCP"
+policy:
+  allow_implicit_invocation: false
